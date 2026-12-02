@@ -1,0 +1,50 @@
+# LiteLLM is the single front door. Each model routes to a different Airia AI Gateway
+# configuration, selected by the gateway key (agk-...) LiteLLM presents on that route.
+# Keys, gateway host and AWS region come from .env (see .env.example), never this file.
+# {{AIRIA_GATEWAY_HOST}} and {{AWS_REGION}} are filled in by start_litellm.sh at launch.
+
+model_list:
+  # OpenAI route -> Airia gateway configuration #1
+  - model_name: gpt-6.2-astra
+    litellm_params:
+      model: openai/gpt-6.2-astra
+      api_base: https://{{AIRIA_GATEWAY_HOST}}/openai/v1
+      api_key: os.environ/AIRIA_GW_OPENAI_KEY
+
+  # Anthropic route -> Airia gateway configuration #2 (different key)
+  - model_name: claude-haiku-5-5
+    litellm_params:
+      model: anthropic/claude-haiku-5-5
+      api_base: https://{{AIRIA_GATEWAY_HOST}}/anthropic
+      api_key: os.environ/AIRIA_GW_ANTHROPIC_KEY
+
+  # AWS Bedrock route -> Airia gateway configuration #3
+  # LiteLLM translates Anthropic Messages / OpenAI requests into Bedrock Converse and sends
+  # them to the Airia gateway's Bedrock-native route. Airia signs the call to AWS with the
+  # AWS credential stored on the gateway, so no AWS keys live in LiteLLM or on laptops.
+  # Swap the model for any Bedrock model the gateway allows (e.g. deepseek.v3.2).
+  - model_name: bedrock-model
+    litellm_params:
+      model: bedrock/converse/au.anthropic.claude-sonnet-5
+      aws_bedrock_runtime_endpoint: https://{{AIRIA_GATEWAY_HOST}}
+      aws_region_name: {{AWS_REGION}}
+      aws_access_key_id: unused       # placeholder; Airia signs to AWS itself
+      aws_secret_access_key: unused
+      extra_headers:
+        x-api-key: os.environ/AIRIA_GW_BEDROCK_KEY
+
+  # DeepSeek on AWS Bedrock -> same Airia gateway configuration #3
+  # The customer scenario: Anthropic Messages requests (e.g. from Claude Code or the Anthropic SDK)
+  # translated by LiteLLM into Bedrock Converse for DeepSeek, governed by Airia.
+  - model_name: deepseek-v3.2
+    litellm_params:
+      model: bedrock/converse/deepseek.v3.2
+      aws_bedrock_runtime_endpoint: https://{{AIRIA_GATEWAY_HOST}}
+      aws_region_name: {{AWS_REGION}}
+      aws_access_key_id: unused
+      aws_secret_access_key: unused
+      extra_headers:
+        x-api-key: os.environ/AIRIA_GW_BEDROCK_KEY
+
+general_settings:
+  master_key: sk-local-demo   # the key clients present to LiteLLM

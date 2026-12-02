@@ -1,0 +1,7 @@
+.env
+.keys
+venv/
+.config.rendered.yaml
+__pycache__/
+*.pyc
+.DS_Store
