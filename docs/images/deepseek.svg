@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="813" height="482" viewBox="0 0 813 482">
+<rect width="813" height="482" rx="10" fill="#0d1117"/>
+<rect width="813" height="32" rx="10" fill="#161b22"/><rect y="22" width="813" height="10" fill="#161b22"/>
+<circle cx="18" cy="16" r="6" fill="#ff5f57"/><circle cx="38" cy="16" r="6" fill="#febc2e"/><circle cx="58" cy="16" r="6" fill="#28c840"/>
+<text x="406.5" y="21" fill="#7d8590" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" text-anchor="middle">python demo.py  ·  section 4</text>
+<g font-family="SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="14" xml:space="preserve">
+<text x="18" y="56" style="white-space:pre"><tspan fill="#39c5cf" font-weight="bold">4. Customer scenario: Anthropic Messages -&gt; DeepSeek V3.2 on Bedrock, via Airia</tspan></text>
+<text x="18" y="76" style="white-space:pre"><tspan fill="#e6edf3">  </tspan><tspan fill="#7d8590">Client speaks Anthropic Messages. LiteLLM translates to Bedrock Converse.</tspan></text>
+<text x="18" y="96" style="white-space:pre"><tspan fill="#e6edf3">  </tspan><tspan fill="#7d8590">Airia applies policy, logs the request and signs the call to AWS.</tspan></text>
+<text x="18" y="116" style="white-space:pre"></text>
+<text x="18" y="136" style="white-space:pre"><tspan fill="#e6edf3">  </tspan><tspan fill="#ffffff" font-weight="bold">a. Tool call</tspan></text>
+<text x="18" y="156" style="white-space:pre"><tspan fill="#e6edf3">     stop_reason: tool_use</tspan></text>
+<text x="18" y="176" style="white-space:pre"><tspan fill="#e6edf3">     tool_use:    get_weather({&quot;city&quot;: &quot;Sydney&quot;})</tspan></text>
+<text x="18" y="196" style="white-space:pre"><tspan fill="#e6edf3">  [</tspan><tspan fill="#3fb950">PASS</tspan><tspan fill="#e6edf3">] DeepSeek: Anthropic-format tool_use block returned</tspan></text>
+<text x="18" y="216" style="white-space:pre"></text>
+<text x="18" y="236" style="white-space:pre"><tspan fill="#e6edf3">  </tspan><tspan fill="#ffffff" font-weight="bold">b. Streaming tool call</tspan><tspan fill="#e6edf3"> (Bedrock converse-stream -&gt; Anthropic SSE events)</tspan></text>
+<text x="18" y="256" style="white-space:pre"><tspan fill="#e6edf3">     SSE events:  message_start, content_block_start, content_block_delta x5, ...</tspan></text>
+<text x="18" y="276" style="white-space:pre"><tspan fill="#e6edf3">     tool input reassembled from stream: {&quot;city&quot;: &quot;Sydney&quot;}</tspan></text>
+<text x="18" y="296" style="white-space:pre"><tspan fill="#e6edf3">  [</tspan><tspan fill="#3fb950">PASS</tspan><tspan fill="#e6edf3">] DeepSeek: streamed tool call, valid Anthropic events, complete JSON</tspan></text>
+<text x="18" y="316" style="white-space:pre"></text>
+<text x="18" y="336" style="white-space:pre"><tspan fill="#e6edf3">  </tspan><tspan fill="#ffffff" font-weight="bold">c. Tool round trip</tspan><tspan fill="#e6edf3"> (tool_result sent back)</tspan></text>
+<text x="18" y="356" style="white-space:pre"><tspan fill="#e6edf3">     final answer: The weather in Sydney is currently 22°C and sunny.</tspan></text>
+<text x="18" y="376" style="white-space:pre"><tspan fill="#e6edf3">  [</tspan><tspan fill="#3fb950">PASS</tspan><tspan fill="#e6edf3">] DeepSeek: model uses the tool result and finishes normally</tspan></text>
+<text x="18" y="396" style="white-space:pre"></text>
+<text x="18" y="416" style="white-space:pre"><tspan fill="#e6edf3">  </tspan><tspan fill="#ffffff" font-weight="bold">d. Official Anthropic Python SDK</tspan><tspan fill="#e6edf3"> (base_url = LiteLLM, streaming + tools)</tspan></text>
+<text x="18" y="436" style="white-space:pre"><tspan fill="#e6edf3">     tool_use:    get_weather({&quot;city&quot;: &quot;Melbourne&quot;})</tspan></text>
+<text x="18" y="456" style="white-space:pre"><tspan fill="#e6edf3">  [</tspan><tspan fill="#3fb950">PASS</tspan><tspan fill="#e6edf3">] DeepSeek: stock Anthropic SDK streams a tool call end to end</tspan></text>
+</g></svg>

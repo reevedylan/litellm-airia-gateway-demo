@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="736" height="402" viewBox="0 0 736 402">
+<rect width="736" height="402" rx="10" fill="#0d1117"/>
+<rect width="736" height="32" rx="10" fill="#161b22"/><rect y="22" width="736" height="10" fill="#161b22"/>
+<circle cx="18" cy="16" r="6" fill="#ff5f57"/><circle cx="38" cy="16" r="6" fill="#febc2e"/><circle cx="58" cy="16" r="6" fill="#28c840"/>
+<text x="368.0" y="21" fill="#7d8590" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" text-anchor="middle">python demo.py  ·  section 2</text>
+<g font-family="SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="14" xml:space="preserve">
+<text x="18" y="56" style="white-space:pre"><tspan fill="#39c5cf" font-weight="bold">2. OpenAI format (/v1/chat/completions) -&gt; Airia -&gt; each provider</tspan></text>
+<text x="18" y="76" style="white-space:pre"></text>
+<text x="18" y="96" style="white-space:pre"><tspan fill="#e6edf3">  </tspan><tspan fill="#ffffff" font-weight="bold">OpenAI</tspan><tspan fill="#e6edf3"> (gpt-6.2-astra) -&gt; &quot;pong&quot;  </tspan><tspan fill="#7d8590">3.4s</tspan></text>
+<text x="18" y="116" style="white-space:pre"><tspan fill="#e6edf3">      </tspan><tspan fill="#7d8590">Airia routed to       </tspan><tspan fill="#e6edf3"> OpenAi</tspan></text>
+<text x="18" y="136" style="white-space:pre"><tspan fill="#e6edf3">      </tspan><tspan fill="#7d8590">Upstream URL          </tspan><tspan fill="#e6edf3"> api.openai.com/v1/chat/completions</tspan></text>
+<text x="18" y="156" style="white-space:pre"><tspan fill="#e6edf3">  [</tspan><tspan fill="#3fb950">PASS</tspan><tspan fill="#e6edf3">] OpenAI: OpenAI-format request answered via Airia</tspan></text>
+<text x="18" y="176" style="white-space:pre"></text>
+<text x="18" y="196" style="white-space:pre"><tspan fill="#e6edf3">  </tspan><tspan fill="#ffffff" font-weight="bold">Anthropic</tspan><tspan fill="#e6edf3"> (claude-haiku-5-5) -&gt; &quot;pong&quot;  </tspan><tspan fill="#7d8590">1.1s</tspan></text>
+<text x="18" y="216" style="white-space:pre"><tspan fill="#e6edf3">      </tspan><tspan fill="#7d8590">Airia routed to       </tspan><tspan fill="#e6edf3"> Anthropic</tspan></text>
+<text x="18" y="236" style="white-space:pre"><tspan fill="#e6edf3">      </tspan><tspan fill="#7d8590">Upstream URL          </tspan><tspan fill="#e6edf3"> api.anthropic.com/v1/messages</tspan></text>
+<text x="18" y="256" style="white-space:pre"><tspan fill="#e6edf3">  [</tspan><tspan fill="#3fb950">PASS</tspan><tspan fill="#e6edf3">] Anthropic: OpenAI-format request answered via Airia</tspan></text>
+<text x="18" y="276" style="white-space:pre"></text>
+<text x="18" y="296" style="white-space:pre"><tspan fill="#e6edf3">  </tspan><tspan fill="#ffffff" font-weight="bold">AWS Bedrock (DeepSeek)</tspan><tspan fill="#e6edf3"> (deepseek-v3.2) -&gt; &quot;pong&quot;  </tspan><tspan fill="#7d8590">9.8s</tspan></text>
+<text x="18" y="316" style="white-space:pre"><tspan fill="#e6edf3">      </tspan><tspan fill="#7d8590">Airia routed to       </tspan><tspan fill="#e6edf3"> AwsBedrock</tspan></text>
+<text x="18" y="336" style="white-space:pre"><tspan fill="#e6edf3">      </tspan><tspan fill="#7d8590">Upstream URL          </tspan><tspan fill="#e6edf3"> bedrock-runtime.ap-southeast-2.amazonaws.com</tspan></text>
+<text x="18" y="356" style="white-space:pre"><tspan fill="#e6edf3">                             /model/deepseek.v3.2/converse</tspan></text>
+<text x="18" y="376" style="white-space:pre"><tspan fill="#e6edf3">  [</tspan><tspan fill="#3fb950">PASS</tspan><tspan fill="#e6edf3">] AWS Bedrock (DeepSeek): OpenAI-format request answered via Airia</tspan></text>
+</g></svg>

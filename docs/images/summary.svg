@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="727" height="222" viewBox="0 0 727 222">
+<rect width="727" height="222" rx="10" fill="#0d1117"/>
+<rect width="727" height="32" rx="10" fill="#161b22"/><rect y="22" width="727" height="10" fill="#161b22"/>
+<circle cx="18" cy="16" r="6" fill="#ff5f57"/><circle cx="38" cy="16" r="6" fill="#febc2e"/><circle cx="58" cy="16" r="6" fill="#28c840"/>
+<text x="363.5" y="21" fill="#7d8590" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" text-anchor="middle">python demo.py  ·  summary</text>
+<g font-family="SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="14" xml:space="preserve">
+<text x="18" y="56" style="white-space:pre"><tspan fill="#39c5cf" font-weight="bold">Summary</tspan></text>
+<text x="18" y="76" style="white-space:pre"><tspan fill="#e6edf3">  </tspan><tspan fill="#3fb950">PASS</tspan><tspan fill="#e6edf3">  All models available from a single endpoint</tspan></text>
+<text x="18" y="96" style="white-space:pre"><tspan fill="#e6edf3">  </tspan><tspan fill="#3fb950">PASS</tspan><tspan fill="#e6edf3">  OpenAI-format requests, all 4 models, via Airia       </tspan><tspan fill="#7d8590">(4 checks)</tspan></text>
+<text x="18" y="116" style="white-space:pre"><tspan fill="#e6edf3">  </tspan><tspan fill="#3fb950">PASS</tspan><tspan fill="#e6edf3">  Anthropic-format requests, all 4 models               </tspan><tspan fill="#7d8590">(4 checks)</tspan></text>
+<text x="18" y="136" style="white-space:pre"><tspan fill="#e6edf3">  </tspan><tspan fill="#3fb950">PASS</tspan><tspan fill="#e6edf3">  DeepSeek: tool call, streaming, round trip, SDK       </tspan><tspan fill="#7d8590">(4 checks)</tspan></text>
+<text x="18" y="156" style="white-space:pre"><tspan fill="#e6edf3">  </tspan><tspan fill="#3fb950">PASS</tspan><tspan fill="#e6edf3">  Claude on Bedrock: tool call, streaming, round trip   </tspan><tspan fill="#7d8590">(3 checks)</tspan></text>
+<text x="18" y="176" style="white-space:pre"></text>
+<text x="18" y="196" style="white-space:pre"><tspan fill="#e6edf3">  </tspan><tspan fill="#ffffff" font-weight="bold">16/16 checks passed</tspan></text>
+</g></svg>
